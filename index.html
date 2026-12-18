@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yahya Abbas — AI Researcher</title>
-    <meta name="description" content="Yahya Abbas — MASc student at Concordia University researching LLM-based fairness co-auditing and evaluation, and Research Intern (MITACS) at Ericsson.">
+    <meta name="description" content="Yahya Abbas — MASc student at Concordia University researching large language model evaluation and responsible AI, and Research Intern (MITACS) at Ericsson.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -99,6 +99,20 @@
             color: var(--border);
             user-select: none;
         }
+
+        /* ---- Navigation and keyboard access ---- */
+        .skip-link { position: absolute; left: 16px; top: -100px; padding: 8px 14px; background: var(--warm-white); color: var(--ink); z-index: 2; }
+        .skip-link:focus { top: 12px; }
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .site-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -24px 0 32px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+        .site-nav a { color: var(--accent); text-underline-offset: 3px; }
+        .project { margin-bottom: 18px; }
+        .project h3 { font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
+        .project p { margin-bottom: 4px; }
+        .project a { color: var(--accent); }
+        .project-meta { color: var(--muted); font-size: .88rem; }
+        .contact-links a { overflow-wrap: anywhere; }
+        @media (max-width: 600px) { .site-nav { justify-content: center; margin-top: -16px; } }
 
         /* ---- Sections ---- */
         section {
@@ -248,11 +262,12 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="page">
 
         <!-- Header -->
         <header class="header">
-            <img src="headshot.png" alt="Yahya Abbas" class="headshot">
+            <img src="headshot.png" alt="Yahya Abbas" class="headshot" width="148" height="148" decoding="async">
             <div class="header-text">
                 <h1>Yahya Abbas</h1>
                 <div class="subtitle">
@@ -262,45 +277,77 @@
                 <div class="contact-links">
                     <a href="mailto:yahya-abbas@outlook.com">Email</a>
                     <span class="sep">·</span>
-                    <a href="https://www.linkedin.com/in/yahya-abbas/" target="_blank">LinkedIn</a>
+                    <a href="https://www.linkedin.com/in/yahya-abbas/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <span class="sep">·</span>
-                    <a href="https://github.com/Yahya-Abbas" target="_blank">GitHub</a>
+                    <a href="https://github.com/Yahya-Abbas" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <span class="sep">·</span>
-                    <a href="https://scholar.google.com/citations?user=vf_LtGoAAAAJ&hl=en" target="_blank">Google Scholar</a>
+                    <a href="https://scholar.google.com/citations?user=vf_LtGoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
                 </div>
             </div>
         </header>
 
+        <nav class="site-nav" aria-label="Page sections">
+            <a href="#about">About</a>
+            <a href="research.html">Research</a>
+            <a href="#publications">Publications</a>
+            <a href="#news">News</a>
+            <a href="#education">Education</a>
+        </nav>
+        <main id="main" tabindex="-1">
         <!-- About -->
-        <section>
+        <section id="about">
             <h2>About</h2>
             <p>
-                I am a Master's student in Electrical and Computer Engineering at Concordia University (GPA: 4.23/4.30), with research interests in deep learning, large language models, computer vision, generative models, and responsible AI. My work has spanned neural network compression, probabilistic forecasting, model evaluation, and applied machine learning.
+                I work on how training methods, optimizers and architectures shape what neural networks learn, and how to reach good representations at lower cost. I am a MASc student in Electrical and Computer Engineering at Concordia University (GPA: 4.23/4.30).
             </p>
             <p>
-                My current research evaluates whether large language models can reliably recommend context-appropriate fairness definitions and metrics for real machine-learning scenarios and support practitioner-facing audit decisions. The work includes a literature-grounded benchmark, controlled multi-model evaluation, recommendation normalization and scoring, and reliability and failure analysis.
+                My current graduate research focuses on evaluating large language models and their reliability in responsible AI applications.
             </p>
             <p>
-                I am also a Research Intern (MITACS) at Ericsson, where my current project area is LLM-based customer-support automation. Before graduate school, I spent two years as a Graduate Intern, Data Science at Dell Technologies, where I led research on conditional GANs for synthetic 5G traffic generation (U.S. patent pending) and developed deep-learning forecasting models for multi-city telecom networks. My BSc thesis at the American University in Cairo introduced a multi-knowledge distillation framework for neural-network compression, later published in IJCDS.
+                I am also a Research Intern (MITACS) at Ericsson, where my current project area is LLM-based customer-support automation. Before graduate school, I spent two years as a Graduate Intern at Dell Technologies, where I worked on conditional GANs for synthetic wireless traffic generation (published U.S. patent application) and developed deep-learning forecasting models for multi-city telecom networks. My BSc thesis at the American University in Cairo introduced a multi-knowledge distillation framework for neural-network compression, later published in IJCDS.
             </p>
 
+            <h3 style="font-size: 1rem; color: var(--ink);">Research interests</h3>
             <div class="interests">
-                <span class="interest-tag">Deep Learning</span>
-                <span class="interest-tag">Large Language Models</span>
-                <span class="interest-tag">Computer Vision</span>
-                <span class="interest-tag">Generative Models</span>
-                <span class="interest-tag">Responsible AI</span>
-                <span class="interest-tag">Neural Network Compression</span>
+                <span class="interest-tag">Training methods and optimization</span>
+                <span class="interest-tag">Representation learning</span>
+                <span class="interest-tag">Efficient learning and distillation</span>
+                <span class="interest-tag">Language and multimodal models</span>
             </div>
         </section>
 
+        <section id="research">
+            <h2>Selected Research &amp; Projects</h2>
+            <article class="project">
+                <h3>ModReduce: Multi-Knowledge Distillation</h3>
+                <p class="project-meta">Undergraduate thesis · Published research</p>
+                <p>Developed a framework for neural-network compression that combines multiple forms of knowledge distillation.</p>
+                <a href="#publications">Publication details</a>
+            </article>
+            <article class="project">
+                <h3>Clustering-Based Prototypical Networks</h3>
+                <p class="project-meta">Graduate team research project</p>
+                <p>Explored K-means and Gaussian mixture models to construct multiple class prototypes for few-shot image classification, evaluating the approach on natural and medical images.</p>
+            </article>
+            <article class="project">
+                <h3>Post-Training and Generative Modeling</h3>
+                <p class="project-meta">Representation Learning coursework</p>
+                <p>Implemented direct preference optimization, denoising diffusion probabilistic models and flow matching, studying training objectives and sampling behavior.</p>
+            </article>
+            <p><a href="research.html" style="color: var(--accent);">View research and publications</a></p>
+        </section>
+
         <!-- News -->
-        <section>
+        <section id="news">
             <h2>News</h2>
             <ul class="news-list">
                 <li>
                     <span class="news-date">Aug 2026</span>
                     <span>Started as a Research Intern (MITACS) at Ericsson, working in LLM-based customer-support automation.</span>
+                </li>
+                <li>
+                    <span class="news-date">Jun 2026</span>
+                    <span>U.S. patent application US20260181405A1 published for synthetic wireless traffic data generation.</span>
                 </li>
                 <li>
                     <span class="news-date">Jul 2025</span>
@@ -322,7 +369,7 @@
         </section>
 
         <!-- Publications -->
-        <section>
+        <section id="publications">
             <h2>Publications &amp; Patents</h2>
 
             <div class="pub-item">
@@ -330,33 +377,34 @@
                 <div class="pub-authors">Y. Abbas, A. Badawy, M. Mahfouz, S. Hussein, S. Ayman, H. Eraqi, C. Salama</div>
                 <div class="pub-venue">International Journal of Computing and Digital Systems (IJCDS), 18(1), 1–9, 2025</div>
                 <div class="pub-links">
-                    <a href="https://doi.org/10.12785/ijcds/1571065777" target="_blank">Paper</a>
-                    <a href="https://doi.org/10.12785/ijcds/1571065777" target="_blank">DOI</a>
+                    <a href="https://doi.org/10.12785/ijcds/1571065777" target="_blank" rel="noopener noreferrer">DOI</a>
                 </div>
             </div>
 
             <div class="pub-item">
-                <div class="pub-title">Configuring a Wireless Network Using Synthetic Wireless Traffic Data <span class="pub-badge badge-patent">Patent Pending</span></div>
-                <div class="pub-authors">Y. Abbas et al. (Dell Technologies)</div>
-                <div class="pub-venue">U.S. Patent Application, File No. DELLP1401US, filed 2024</div>
+                <div class="pub-title">Configuring a Wireless Network Using Synthetic Wireless Traffic Data <span class="pub-badge badge-patent">Published application</span></div>
+                <div class="pub-authors">J. Mitra, Y. S. Abbas (Dell Products LP)</div>
+                <div class="pub-venue">U.S. Patent Application US20260181405A1, published June 25, 2026</div>
+                <div class="pub-links"><a href="https://patents.google.com/patent/US20260181405A1/en" target="_blank" rel="noopener noreferrer">Published application</a></div>
             </div>
         </section>
 
         <!-- Education -->
-        <section>
+        <section id="education">
             <h2>Education</h2>
             <p>
-                <strong>MASc, Electrical &amp; Computer Engineering</strong> — Concordia University, Montréal (2024–2026)<br>
-                <span style="color: var(--muted); font-size: 0.93rem;">GPA: 4.23/4.30 · Thesis: LLM-Based Fairness Co-Auditing for Machine Learning Systems</span>
+                <strong>MASc, Electrical &amp; Computer Engineering</strong> — Concordia University, Montréal (2024–2027, expected)<br>
+                <span style="color: var(--muted); font-size: 0.93rem;">Degree in progress · GPA: 4.23/4.30</span>
             </p>
             <p>
                 <strong>BSc, Computer Engineering, Minor in Mathematics</strong> — American University in Cairo (2017–2022)<br>
-                <span style="color: var(--muted); font-size: 0.93rem;">GPA: 3.71/4.0 · Al Ghurair STEM Scholar (full-ride, 5% acceptance rate) · Dean's List (4 years)</span>
+                <span style="color: var(--muted); font-size: 0.93rem;">GPA: 3.71/4.0 · Al Ghurair STEM Scholar (full tuition and mandatory university fees) · Dean's List (4 years)</span>
             </p>
         </section>
 
+        </main>
         <footer>
-            &copy; 2026 Yahya Abbas · Last updated August 2026
+            &copy; 2026 Yahya Abbas · Last updated December 2026
         </footer>
 
     </div>
