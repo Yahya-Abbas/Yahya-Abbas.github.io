@@ -250,3 +250,8 @@
             }
         }
     
+/* Keep inline links identifiable without relying on color alone. */
+.contact-links a, .pub-item .pub-links a { text-decoration: underline; text-underline-offset: 3px; }
+.header-text { min-width: 0; }
+.pub-title { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .contact-links a { transition: none; } }
