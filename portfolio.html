@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Selected research and engineering work by Yahya Abbas, from neural network compression to evaluation of language models.">
+<title>Yahya Abbas · Research &amp; engineering</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#182f2c;--paper:#f8f6ef;--line:#cccfc6;--gray:#4b615e;--accent:#bd451e}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 Arial,Helvetica,sans-serif}
+main,header,footer{width:min(1220px,90%);margin:auto}
+header,footer,.flex,.controls,nav,.more{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid var(--line)}footer{margin-top:54px;padding:22px 0 35px;border-top:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.035em;font-size:20px}
+.logo svg{width:37px;height:37px}a,button{color:inherit;cursor:pointer}a{text-decoration-thickness:1px;text-underline-offset:5px} a:hover{color:var(--accent)}nav,footer{font-size:14px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.05;letter-spacing:-.049em}
+h1{font-size:clamp(48px,6.4vw,92px)}h2{font-size:clamp(34px,3.7vw,58px)}h3{font-size:clamp(28px,2.5vw,40px)}
+em{color:var(--accent)}.mono,small,dt{font:600 12px/1.4 "Courier New",monospace;letter-spacing:.07em;text-transform:uppercase}
+.intro{display:grid;grid-template-columns:1.38fr 1fr;align-items:end;padding:clamp(38px,5vw,74px) 0;gap:5%}
+.intro p{font-size:clamp(16px,1.35vw,20px);max-width:48ch;color:var(--gray);padding-bottom:4px}.intro .mono{display:block;margin-bottom:15px}
+.controls{padding-bottom:17px}.label{display:flex;align-items:center;gap:12px}.label:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.switch{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:30px;padding:4px}
+button{font:inherit;border:none;background:transparent;padding:0}
+.switch button{font-size:14px;padding:9px 19px;border-radius:30px;line-height:1.3}
+button:hover{background:#e7e9df}.switch [aria-pressed=true]{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #9d3b19;outline-offset:3px}
+.feature{display:grid;grid-template-columns:1fr 1fr;background:#fffef9;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.art{position:relative;min-height:320px;display:grid;place-items:center;overflow:hidden}
+.art svg{width:100%;position:absolute;height:100%}.art figcaption{position:absolute;bottom:20px;left:24px;font:12px monospace;letter-spacing:.04em}
+.copy{padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;align-items:start;gap:20px}
+.copy .mono{color:var(--accent)}.copy p{color:var(--gray);max-width:52ch}
+.method{font-size:14px;border-top:1px solid var(--line);padding-top:17px;width:100%}.method strong{display:block;margin-bottom:5px;color:var(--ink)}
+.more{margin-top:auto;width:100%;gap:12px;font-size:14px}
+.pager{display:flex;gap:8px;margin-left:auto}
+.pager button{border:1px solid var(--line);width:42px;height:42px;border-radius:50%;font-size:23px}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:15px;margin-top:22px}
+.strip button{border-top:2px solid var(--line);padding:13px 7px 17px 3px;text-align:left;font-size:15px;line-height:1.3}
+.strip button[aria-current=true]{border-color:var(--accent);color:var(--accent);font-weight:bold}
+small{display:block;margin-bottom:5px;color:var(--gray)}
+.row{display:grid;grid-template-columns:40px 1fr 1.3fr auto;align-items:center;gap:24px;padding:24px 8px;border-top:1px solid var(--line);text-align:left;width:100%}
+.row .title{font:normal 27px/1.1 Georgia,serif;letter-spacing:-.03em}.desc{font-size:15px;color:var(--gray)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid button{display:flex;flex-direction:column;gap:12px;text-align:left;border:1px solid var(--line);padding:14px 14px 20px;border-radius:15px}
+.grid .art{min-height:unset;width:100%;aspect-ratio:1.65;border-radius:10px}.grid .title{font:27px/1.1 Georgia,serif;letter-spacing:-.025em}.grid .desc{margin:0 3px}.grid .art figcaption{display:none}
+.grid .title,.grid small{margin:0 3px}.grid button:hover .title,.row:hover .title{text-decoration:underline;text-underline-offset:5px}
+.about{margin-top:58px;border-top:1px solid var(--line);padding-top:34px;display:grid;grid-template-columns:1fr 2fr;gap:24px}.about p{max-width:68ch;color:var(--gray);font-size:17px}.about p+p{margin-top:14px}
+.sr{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}.art figcaption{font-size:11px;left:15px}.feature{grid-template-columns:.8fr 1fr}.strip{gap:9px}.strip button{font-size:14px}}
+@media(max-width:740px){.intro,.feature,.about,.grid{grid-template-columns:1fr}.intro{gap:22px}.feature .art{min-height:0;aspect-ratio:1.6}.art figcaption{bottom:10px}.strip{grid-template-columns:1fr 1fr}.strip button{padding:7px 0}header{padding:16px 0;gap:12px}nav{font-size:13px;gap:15px}.row{grid-template-columns:26px 1fr auto;gap:10px;padding:18px 0}.row .desc{grid-row:2;grid-column:2/4}.controls{gap:13px}.switch button{padding:9px 14px}.about{margin-top:35px}.copy{gap:15px}}
+@media(max-width:370px){.switch button{padding:9px 10px}h1{font-size:42px}.copy{padding:18px}}
+@media print{.switch,.strip,.pager,.art,nav{display:none}.feature{display:block}.intro{padding:16px 0}.about{margin-top:20px}}
+
+.skip{position:fixed;left:10px;top:-100px;z-index:10;background:white;padding:14px}.skip:focus{top:10px}
+section,#work{scroll-margin-top:16px}.switch button{min-height:40px}.feature .art{min-width:0}.feature .copy{min-width:0}
+h1,h2,h3,.title{text-wrap:balance}button,.copy,nav{overflow-wrap:anywhere}
+.actions{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.cta{display:inline-flex;align-items:center;justify-content:center;font-weight:600;color:white;background:var(--ink);border-radius:28px;padding:12px 20px;text-decoration:none;min-height:46px}
+.cta:hover{background:#30534e;color:white}
+.study{border:1px solid var(--line);border-radius:17px;padding:clamp(20px,3.4vw,48px);margin-top:15px;background:#fffef9}
+.study[hidden],button[hidden]{display:none}.study h3{font-size:clamp(27px,3vw,40px);max-width:31ch;margin:12px 0 25px}
+.study .mono{color:var(--accent)}.study p{color:var(--gray);margin:8px 0 0;max-width:60ch}.study h4{margin:0;letter-spacing:-.02em}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.story div{border-top:1px solid var(--line);padding-top:14px}
+.study .actions{margin-top:24px}.study button{text-decoration:underline;text-underline-offset:5px;padding:8px 0}
+.art figcaption{font-size:11px}.grid .tile{position:relative}.grid .tile small:after{content:'→';position:absolute;right:20px;font-size:18px}
+.grid .tile:hover .art svg{transform:scale(1.05)}.strip button[aria-current=true] small{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.grid svg,.cta{transition:transform .22s ease,background .22s ease}.study:not([hidden]){animation:unfold .2s ease-out}@keyframes unfold{from{opacity:.35;transform:translateY(-5px)}to{opacity:1;transform:none}}}
+@media(max-width:930px){.strip{grid-template-columns:repeat(3,1fr)}.story{grid-template-columns:1fr;gap:18px}.study p{max-width:none}.more{gap:8px}}
+@media(max-width:740px){.strip{grid-template-columns:1fr 1fr}.feature .art{aspect-ratio:1.39}.feature .art svg{height:95%;top:0}.pager button{width:44px;height:44px}.feature .more>.cta{font-size:14px;padding:12px 15px}nav a{padding:6px 0}}
+@media(max-width:375px){.feature .more>.cta{width:100%}.pager{margin:6px auto 0}.intro h1{font-size:11.7vw}}
+@media print{.study[hidden]{display:block}.study,.feature{break-inside:avoid}.cta,.reach,.controls,.study button,.skip{display:none}}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="logo"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#182f2c"/><path d="M8 10L16 22L24 10M16 22V31M19 30L26 18L33 30M23 26H29" stroke="#f8f6ef" stroke-width="2.3" fill="none"/></svg>Yahya Abbas</div>
+<nav aria-label="Profile"><a href="#about">About</a><a href="index.html">Home</a><a href="https://github.com/Yahya-Abbas">GitHub ↗</a></nav></header>
+<main id="main">
+<section class="intro"><div><span class="mono">AI research &amp; engineering &nbsp; / &nbsp; Montréal</span><h1>What do models<br><em>actually learn?</em></h1></div>
+<p>I’m Yahya, a machine learning researcher and engineer in Montréal. I build smaller neural networks, generate synthetic data and design tests that reveal when a model’s predictions hold up.</p></section>
+<section aria-label="Projects"><div class="controls"><div class="label mono">Selected work &nbsp; / &nbsp; 06</div><div class="switch" role="group" aria-label="Choose a layout"><button data-mode="focus" aria-pressed="true">Spotlight</button><button data-mode="gallery" aria-pressed="false">Gallery</button><button data-mode="list" aria-pressed="false">Index</button></div></div>
+<div class="sr" role="status" id="status"></div><div id="work"><noscript><style>.switch{display:none}</style><article class="study"><small>AUC · First author · IJCDS 2025</small><h3>One small model at inference</h3><p>Our student models retained about 98% of the teacher’s accuracy at roughly a third of its size. The key was to let three students learn together during training, then use just one for prediction.</p><p>Across 15 teacher–student pairs on CIFAR-100, students averaged 34% of the teacher’s size and retained about 98% of its accuracy. These are relative measures. Runtime on a given device also depends on hardware and architecture.</p><a href="https://doi.org/10.12785/ijcds/1571065777">Read the paper</a></article><article class="study"><small>Dell Technologies · Co-inventor</small><h3>Synthetic wireless traffic</h3><p>I developed conditional generative models for wireless traffic and worked on forecasting the following day’s demand. The synthesis work led to a published US patent application.</p><p>J. Mitra and I are co-inventors on US20260181405A1, published June 25, 2026. The application describes configuring a wireless network using synthetic traffic data.</p><a href="https://patents.google.com/patent/US20260181405A1/en">View the published application</a></article><article class="study"><small>Concordia · Team project</small><h3>Several prototypes per class</h3><p>A class can contain several distinct visual patterns. We explored whether representing each class with more than one center helps when only a handful of labeled images are available.</p><p>We saw gains on a histology dataset and no meaningful improvement on miniImageNet. That contrast made within-class variation an important hypothesis to test before choosing the more complex model.</p></article><article class="study"><small>Université de Montréal · Coursework</small><h3>From noise to samples</h3><p>I implemented diffusion and flow-matching models, compared numerical samplers and studied how preference objectives change a language model’s behavior.</p><p>I studied reward over-optimization by selecting the highest-scoring candidate from multiple generations. A stronger reward score raises a second question about whether people would also prefer that result.</p></article><article class="study"><small>Concordia · Coursework</small><h3>Testing on unseen speakers</h3><p>When several recordings come from each speaker, splitting by audio clip can put the same person in training and testing. I built an evaluation pipeline that assigns speakers to separate groups.</p><p>Grouping changes what the test score means. It measures performance on held-out speakers in the study dataset. Clinical usefulness would require a separate validation study.</p></article><article class="study"><small>AUC · Research assistant</small><h3>Forecasting a range of outcomes</h3><p>I extended ForGAN, a probabilistic forecasting model, with statistical summaries and time-domain features. I compared the resulting forecasts with the original model on production and retail demand data.</p><p>Root mean squared error fell by about 5–9% relative to the baseline across the two datasets. A separate calibration check would be needed to judge the uncertainty estimates.</p></article></noscript></div></section>
+<section class="about" id="about"><h2>About me</h2><div><p>I study the reliability of language models in responsible AI applications. I’m pursuing a MASc in Electrical and Computer Engineering at Concordia University. I also work on language model applications and evaluation as a Mitacs research intern at Ericsson.</p><p>I studied Computer Engineering at the American University in Cairo and spent two years at Dell Technologies working on synthetic wireless traffic and forecasting for telecom networks.</p></div></section>
+<section class="about reach"><h2>Let’s talk</h2><div><p>I’m interested in research and engineering roles that bring model training, evaluation and practical constraints together.</p><div class="actions"><a class="cta" href="https://www.linkedin.com/in/yahya-abbas/">Connect on LinkedIn ↗</a><a href="research.html">Research and publications →</a></div></div></section></main>
+<footer><span class="mono">Yahya Abbas &nbsp; · &nbsp; 2026</span><nav aria-label="More profiles"><a href="https://www.linkedin.com/in/yahya-abbas/">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=vf_LtGoAAAAJ&amp;hl=en">Google Scholar ↗</a></nav></footer>
+<script>
+'use strict';
+const works=[
+  [
+    "ModReduce",
+    "AUC · First author · IJCDS 2025",
+    "One small model at inference",
+    "How much can a smaller network learn from a larger one?",
+    "Our student models retained about 98% of the teacher’s accuracy at roughly a third of its size. The key was to let three students learn together during training, then use just one for prediction.",
+    "PyTorch · Knowledge distillation",
+    "Read the paper",
+    "https://doi.org/10.12785/ijcds/1571065777",
+    "#133d37",
+    "#cef39b",
+    "Knowledge transfer",
+    "Deployment constraint",
+    "An ensemble of small networks can erase the savings from compression. I wanted to share information between networks during training while keeping the cost of a single student at inference.",
+    "My contribution",
+    "I proposed the framework, coordinated our team and co-implemented it in PyTorch. Three students learned predictions, intermediate features and relationships between examples from a common teacher, then exchanged knowledge.",
+    "What we measured",
+    "Across 15 teacher–student pairs on CIFAR-100, students averaged 34% of the teacher’s size and retained about 98% of its accuracy. These are relative measures. Runtime on a given device also depends on hardware and architecture."
+  ],
+  [
+    "Wireless traffic",
+    "Dell Technologies · Co-inventor",
+    "Synthetic wireless traffic",
+    "How can we generate network traffic from sparse observations?",
+    "I developed conditional generative models for wireless traffic and worked on forecasting the following day’s demand. The synthesis work led to a published US patent application.",
+    "TensorFlow · Keras · Conditional GANs",
+    "View the published application",
+    "https://patents.google.com/patent/US20260181405A1/en",
+    "#f7c7a0",
+    "#822e1a",
+    "Signal synthesis",
+    "Two engineering questions",
+    "A network planner might want several plausible traffic scenarios for a location, or a single forecast for tomorrow. Those questions call for different models and different tests.",
+    "What I built",
+    "I used conditional generative adversarial networks to model how traffic varies across locations and time. On the forecasting side, I developed and evaluated recurrent neural networks for day-ahead traffic prediction.",
+    "Public record",
+    "J. Mitra and I are co-inventors on US20260181405A1, published June 25, 2026. The application describes configuring a wireless network using synthetic traffic data."
+  ],
+  [
+    "Few-shot learning",
+    "Concordia · Team project",
+    "Several prototypes per class",
+    "When is a single example of a class too simple?",
+    "A class can contain several distinct visual patterns. We explored whether representing each class with more than one center helps when only a handful of labeled images are available.",
+    "PyTorch · GPU computing · Clustering",
+    "",
+    "",
+    "#c7d9f1",
+    "#2b3b81",
+    "Class prototypes",
+    "A practical failure mode",
+    "A mean embedding can fall between two clusters and represent neither well. Multiple prototypes offer more flexibility, but estimating them from a tiny support set can introduce noise.",
+    "My contribution",
+    "In a three-person team, I implemented GPU-based Gaussian mixture estimation in PyTorch. We explored K-means and mixture models, comparing multiple centers with the single-prototype baseline.",
+    "Where it helped",
+    "We saw gains on a histology dataset and no meaningful improvement on miniImageNet. That contrast made within-class variation an important hypothesis to test before choosing the more complex model."
+  ],
+  [
+    "Generative models",
+    "Université de Montréal · Coursework",
+    "From noise to samples",
+    "What changes when we switch the sampling algorithm?",
+    "I implemented diffusion and flow-matching models, compared numerical samplers and studied how preference objectives change a language model’s behavior.",
+    "Flow matching · Diffusion · DPO",
+    "",
+    "",
+    "#efd1da",
+    "#7e204d",
+    "Sampling paths",
+    "Sampling cost",
+    "A midpoint step evaluates a model more often than a basic Euler step. Comparing both at the same number of steps can conceal a meaningful difference in compute cost.",
+    "My implementation",
+    "I implemented denoising diffusion and flow matching, then compared Euler and midpoint sampling. I also trained a reward model and applied direct preference optimization to GPT-2 Medium.",
+    "A separate check",
+    "I studied reward over-optimization by selecting the highest-scoring candidate from multiple generations. A stronger reward score raises a second question about whether people would also prefer that result."
+  ],
+  [
+    "Speech evaluation",
+    "Concordia · Coursework",
+    "Testing on unseen speakers",
+    "Can a classifier generalize beyond familiar voices?",
+    "When several recordings come from each speaker, splitting by audio clip can put the same person in training and testing. I built an evaluation pipeline that assigns speakers to separate groups.",
+    "Speech classification · Evaluation design",
+    "",
+    "",
+    "#dee5ac",
+    "#273f36",
+    "Decision boundaries",
+    "The risk",
+    "A model can exploit stable characteristics of a familiar voice. This is particularly concerning when researching speech classification for Parkinson’s disease, where a new speaker is the relevant test case.",
+    "My implementation",
+    "I kept speakers disjoint between splits and compared x-vector and ECAPA-TDNN approaches. I explored augmentation and pretrained representations under that constraint.",
+    "Interpretation",
+    "Grouping changes what the test score means. It measures performance on held-out speakers in the study dataset. Clinical usefulness would require a separate validation study."
+  ],
+  [
+    "Forecasting",
+    "AUC · Research assistant",
+    "Forecasting a range of outcomes",
+    "How can we capture both recent changes and longer trends?",
+    "I extended ForGAN, a probabilistic forecasting model, with statistical summaries and time-domain features. I compared the resulting forecasts with the original model on production and retail demand data.",
+    "Time series · Statistical features · GANs",
+    "",
+    "",
+    "#d3e9de",
+    "#285341",
+    "Forecast horizons",
+    "A design choice",
+    "The same current value can follow a steady trend or a sudden jump. Features derived from earlier observations give the model more information about how it arrived there.",
+    "What I changed",
+    "I incorporated features such as lagged observations, moving averages and rolling variability into a probabilistic forecasting model, then evaluated multi-step predictions against ForGAN.",
+    "What improved",
+    "Root mean squared error fell by about 5–9% relative to the baseline across the two datasets. A separate calibration check would be needed to judge the uncertainty estimates."
+  ]
+];
+const n=i=>'0'+(i+1);
+function plot(i){
+ const d=works[i],pi=Math.PI;
+ let lines='',dots='';
+ function dot(x,y,r){dots+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'}
+ function trace(pts,width,opacity){lines+='<polyline points="'+pts.map(p=>p.map(v=>v.toFixed(1))).join(' ')+'" fill="none" stroke="currentColor" stroke-width="'+width+'" opacity="'+opacity+'"/>'}
+ if(i===0){
+ for(let j=0;j<31;j++){const a=j/30,pts=[];for(let k=0;k<=100;k++){const t=k/100,u=(1-Math.cos(pi*t))/2;pts.push([87+386*t,182+(a-.5)*(246-160*u)+Math.sin(pi*t)*Math.cos(2*pi*(t*.85+a*.75))*88])}trace(pts,1.2,.82);dot(...pts[0],2.3);if(j%5===0)dot(...pts[100],4.4)}
+ }else if(i===5){
+ const curve=(x,h)=>[65+430*x,200-80*x+44*Math.sin(10*x)+Math.max(0,x-.49)*h];
+ for(let j=-9;j<=9;j++)trace(Array.from({length:101},(_,k)=>curve(k/100,j*17)),1.6,.68);
+ for(let j=0;j<17;j++)dot(...curve(j*.03,0),3.9)
+ }else if(i===1||i===3){
+ for(let j=0;j<28;j++){const pts=[];for(let k=0;k<200;k++){const x=k/199,a=j/27;pts.push(i===1?[60+440*x,130+108*a+Math.sin(pi*x)**2*85*Math.sin(15*x+5*a)]:[70+420*x,68+220*a+Math.sin(3*pi*x)*Math.sin(5*a+2*x)*54])}trace(pts,1.5,.8);dot(...pts[(j*13)%200],3)}
+ }else if(i===2){
+ for(const [x,y] of [[165,127],[352,111],[279,252],[420,238]]){for(let k=0;k<57;k++){const a=k*2.4,r=9*Math.sqrt(k);dot(x+1.18*r*Math.cos(a),y+.82*r*Math.sin(a),k===0?8:2.2)}}
+ }else{for(let j=0;j<23;j++){let pts=[];for(let k=0;k<41;k++){let x=80+10*k,y=66+10*j;if(y<170+57*Math.sin(x/57))dot(x,y,2.4);else pts.push([x,y])}if(pts.length)trace(pts,1.2,.5)}trace(Array.from({length:161},(_,k)=>[80+k*2.5,170+57*Math.sin((80+k*2.5)/57)]),3,1)}
+ return '<figure aria-hidden="true" class="art" style="background:'+d[8]+';color:'+d[9]+'"><svg viewBox="0 0 560 380" fill="currentColor">'+lines+dots+'</svg><figcaption>FIG. '+n(i)+' &nbsp; / &nbsp; '+d[10]+'</figcaption></figure>'
+}
+const art=works.map((_,i)=>plot(i)),work=document.getElementById('work'),modes=document.querySelectorAll('[data-mode]');
+let current=0;
+function render(view,focus=false){
+ modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===view)));
+ const d=works[current];
+ if(view==='focus'){
+ work.innerHTML='<article class="feature">'+art[current]+'<div class="copy"><span class="mono">'+n(current)+' &nbsp; / &nbsp; '+d[1]+'</span><h2 tabindex="-1">'+d[2]+'</h2><p>'+d[4]+'</p><div class="method"><strong>'+d[3]+'</strong>'+d[5]+'</div><div class="more">'+'<button class="cta" id="read" aria-expanded="false" aria-controls="study">Case study ↓</button>'+'<div class="pager"><button data-step="-1" aria-label="Previous project">←</button><button data-step="1" aria-label="Next project">→</button></div></div></div></article><div class="strip">'+works.map((w,i)=>'<button data-select="'+i+'" aria-current="'+(i===current)+'"><small>'+n(i)+'</small>'+w[0]+'</button>').join('')+'</div>';
+ work.insertAdjacentHTML('beforeend','<section id="study" class="study" hidden aria-labelledby="question"><span class="mono">Case study / '+n(current)+'</span><h3 tabindex="-1" id="question">'+d[3]+'</h3><div class="story">'+[11,13,15].map(k=>'<div><h4>'+d[k]+'</h4><p>'+d[k+1]+'</p></div>').join('')+'</div><div class="actions">'+(d[6]?'<a href="'+d[7]+'">'+d[6]+' ↗</a>':'')+'<button id="close">Back to project ↑</button></div></section>');
+ if(focus)work.querySelector(focus).focus({preventScroll:true});
+ }else{
+ const gallery=view==='gallery';
+ work.innerHTML='<div class="'+(gallery?'grid':'index')+'">'+works.map((w,i)=>'<button class="'+(gallery?'tile':'row')+'" data-select="'+i+'">'+(gallery?art[i].replace('<figure','<span').replace(/<figcaption>.*$/,'</span>'):'')+'<small>'+n(i)+'</small><span class="title">'+w[0]+'</span><span class="desc">'+w[3]+'</span>'+(gallery?'':'<span aria-hidden="true">↗</span>')+'</button>').join('')+'</div>';
+ }
+ document.getElementById('status').textContent=view==='focus'?d[0]+', project '+(current+1)+' of 6':'Showing six projects';
+}
+modes.forEach(b=>b.addEventListener('click',()=>render(b.dataset.mode)));
+work.addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b)return;
+ if(b.id==='read'||b.id==='close'){
+ const study=work.querySelector('#study'),read=work.querySelector('#read');
+ study.hidden=!study.hidden;
+ read.setAttribute('aria-expanded',String(!study.hidden));
+ read.textContent=study.hidden?'Case study ↓':'Close study ↑';
+ const target=study.hidden?read:work.querySelector('#question');
+ target.focus({preventScroll:true});
+ (study.hidden?work:study).scrollIntoView({block:'start'});
+ }else if(b.dataset.step){current=(current+Number(b.dataset.step)+works.length)%works.length;render('focus','[data-step="'+b.dataset.step+'"]');work.scrollIntoView({block:'start'})}
+ else if(b.dataset.select!==undefined){current=Number(b.dataset.select);render('focus','h2');work.scrollIntoView({block:'start'})}
+});
+render('focus');
+</script></body></html>

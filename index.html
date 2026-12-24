@@ -1,314 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yahya Abbas — AI Researcher</title>
-    <meta name="description" content="Yahya Abbas — MASc student at Concordia University researching LLM-based fairness co-auditing and evaluation, and Research Intern (MITACS) at Ericsson.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --ink: #1a1a1a;
-            --body: #3d3d3d;
-            --muted: #6b6b6b;
-            --border: #d4d0c8;
-            --cream: #faf8f5;
-            --warm-white: #ffffff;
-            --accent: #2c5f7c;
-            --accent-light: #e8f0f5;
-            --serif: 'Source Serif 4', 'Georgia', serif;
-            --sans: 'DM Sans', 'Helvetica Neue', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--sans);
-            color: var(--body);
-            background: var(--cream);
-            line-height: 1.7;
-            font-size: 15.5px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .page {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 60px 24px 80px;
-        }
-
-        /* ---- Header ---- */
-        .header {
-            display: flex;
-            gap: 36px;
-            align-items: flex-start;
-            margin-bottom: 48px;
-        }
-
-        .headshot {
-            width: 148px;
-            height: 148px;
-            border-radius: 50%;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 3px solid var(--border);
-            background: var(--accent-light);
-        }
-
-        .header-text h1 {
-            font-family: var(--serif);
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--ink);
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-            margin-bottom: 4px;
-        }
-
-        .header-text .subtitle {
-            font-size: 1.02rem;
-            color: var(--muted);
-            margin-bottom: 14px;
-            line-height: 1.5;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 18px;
-            font-size: 0.88rem;
-        }
-
-        .contact-links a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .contact-links a:hover {
-            color: var(--ink);
-        }
-
-        .contact-links .sep {
-            color: var(--border);
-            user-select: none;
-        }
-
-        /* ---- Sections ---- */
-        section {
-            margin-bottom: 40px;
-        }
-
-        section h2 {
-            font-family: var(--serif);
-            font-size: 1.18rem;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 14px;
-            padding-bottom: 6px;
-            border-bottom: 1.5px solid var(--border);
-            letter-spacing: -0.01em;
-        }
-
-        section p {
-            margin-bottom: 12px;
-        }
-
-        .interests {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .interest-tag {
-            background: var(--accent-light);
-            color: var(--accent);
-            font-size: 0.82rem;
-            font-weight: 500;
-            padding: 4px 12px;
-            border-radius: 3px;
-            letter-spacing: 0.01em;
-        }
-
-        /* ---- Publications ---- */
-        .pub-item {
-            margin-bottom: 16px;
-            padding-left: 16px;
-            border-left: 2.5px solid var(--border);
-        }
-
-        .pub-item:hover {
-            border-left-color: var(--accent);
-        }
-
-        .pub-item .pub-title {
-            font-weight: 600;
-            color: var(--ink);
-        }
-
-        .pub-item .pub-authors {
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
-
-        .pub-item .pub-venue {
-            font-size: 0.9rem;
-            font-style: italic;
-            color: var(--muted);
-        }
-
-        .pub-item .pub-links a {
-            font-size: 0.82rem;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 500;
-            margin-right: 14px;
-        }
-
-        .pub-item .pub-links a:hover {
-            text-decoration: underline;
-        }
-
-        .pub-badge {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 3px;
-            margin-left: 6px;
-            vertical-align: middle;
-        }
-
-        .badge-patent {
-            background: #fef3cd;
-            color: #856404;
-        }
-
-        /* ---- News / Updates ---- */
-        .news-list {
-            list-style: none;
-        }
-
-        .news-list li {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 10px;
-            font-size: 0.93rem;
-        }
-
-        .news-date {
-            color: var(--muted);
-            font-size: 0.84rem;
-            flex-shrink: 0;
-            width: 80px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* ---- Footer ---- */
-        footer {
-            margin-top: 56px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            font-size: 0.82rem;
-            color: var(--muted);
-            text-align: center;
-        }
-
-        /* ---- Responsive ---- */
-        @media (max-width: 600px) {
-            .header {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
-            .contact-links {
-                justify-content: center;
-            }
-            .header-text h1 {
-                font-size: 1.6rem;
-            }
-            .page {
-                padding: 36px 18px 60px;
-            }
-            .news-list li {
-                flex-direction: column;
-                gap: 2px;
-            }
-            .news-date {
-                width: auto;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yahya Abbas, MASc student at Concordia University in Montréal. Research, industry experience, software and publications.">
+<meta name="theme-color" content="#fbf9f5">
+<title>Yahya Abbas — AI researcher</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <div class="page">
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt=""><span>Yahya Abbas</span></a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="research.html">Research</a><a href="portfolio.html">Portfolio</a><a href="public-cv.pdf">CV <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main" tabindex="-1">
 
-        <!-- Header -->
-        <header class="header">
-            <img src="headshot.png" alt="Yahya Abbas" class="headshot">
-            <div class="header-text">
-                <h1>Yahya Abbas</h1>
-                <div class="subtitle">
-                    MASc Student in Electrical &amp; Computer Engineering<br>
-                    Concordia University, Montréal
-                </div>
-                <div class="contact-links">
-                    <a href="mailto:yahya-abbas@outlook.com">Email</a>
-                    <span class="sep">·</span>
-                    <a href="https://www.linkedin.com/in/yahya-abbas/" target="_blank">LinkedIn</a>
-                    <span class="sep">·</span>
-                    <a href="https://github.com/Yahya-Abbas" target="_blank">GitHub</a>
-                    <span class="sep">·</span>
-                    <a href="https://scholar.google.com/citations?user=vf_LtGoAAAAJ&hl=en" target="_blank">Google Scholar</a>
-                </div>
-            </div>
-        </header>
-
-        <!-- About -->
-        <section>
-            <h2>About</h2>
-            <p>
-                I am a Master's student in Electrical and Computer Engineering at Concordia University (GPA: 4.23/4.30), with research interests in deep learning, large language models, computer vision, generative models, and responsible AI. My work has spanned neural network compression, probabilistic forecasting, model evaluation, and applied machine learning.
-            </p>
-            <p>
-                My current research evaluates whether large language models can reliably recommend context-appropriate fairness definitions and metrics for real machine-learning scenarios and support practitioner-facing audit decisions. The work includes a literature-grounded benchmark, controlled multi-model evaluation, recommendation normalization and scoring, and reliability and failure analysis.
-            </p>
-            <p>
-                I am also a Research Intern (MITACS) at Ericsson, where my current project area is LLM-based customer-support automation. Before graduate school, I spent two years as a Graduate Intern, Data Science at Dell Technologies, where I led research on conditional GANs for synthetic 5G traffic generation (U.S. patent pending) and developed deep-learning forecasting models for multi-city telecom networks. My BSc thesis at the American University in Cairo introduced a multi-knowledge distillation framework for neural-network compression, later published in IJCDS.
-            </p>
-
-            <div class="interests">
-                <span class="interest-tag">Deep Learning</span>
-                <span class="interest-tag">Large Language Models</span>
-                <span class="interest-tag">Computer Vision</span>
-                <span class="interest-tag">Generative Models</span>
-                <span class="interest-tag">Responsible AI</span>
-                <span class="interest-tag">Neural Network Compression</span>
-            </div>
-        </section>
-
-        <!-- News -->
-        <section>
-            <h2>News</h2>
-            <ul class="news-list">
+<section class="hero" id="about" aria-labelledby="name">
+  <img class="portrait" src="headshot.webp" alt="Yahya Abbas" width="440" height="444" fetchpriority="high">
+  <div><p class="kicker">AI researcher · Montréal</p>
+  <h1 id="name">Yahya Abbas</h1>
+  <p class="intro">I work on how training methods, optimizers and architectures shape what neural networks learn, and how to reach good representations at lower cost.</p>
+  <p>I’m a MASc student in Electrical and Computer Engineering at Concordia University. My graduate research focuses on evaluating large language models and their reliability in responsible AI applications.</p>
+  <div class="contacts"><a href="mailto:yahya-abbas@outlook.com">Email</a><a href="https://www.linkedin.com/in/yahya-abbas/">LinkedIn</a><a href="https://github.com/Yahya-Abbas">GitHub</a><a href="https://scholar.google.com/citations?user=vf_LtGoAAAAJ&amp;hl=en">Google Scholar</a></div></div>
+</section>
+<section id="work" class="row"><h2>My work</h2><div>
+<article id="research"><h3><a href="research.html">Research &amp; publications <span aria-hidden="true">→</span></a></h3>
+<p>My research interests include optimization, representation learning, efficient learning and distillation, and language and multimodal models. My BSc thesis at the American University in Cairo introduced a framework for neural network compression, later published in IJCDS.</p></article>
+<article id="industry"><h3>Industry</h3>
+<p>I’m a Mitacs research intern at Ericsson, where I work on language model applications and evaluation. Before graduate school, I spent two years as a Graduate Intern in Technology Development at Dell Technologies. I worked on conditional GANs for synthetic wireless traffic generation and developed deep learning models to forecast traffic across telecom networks.</p>
+<a href="research.html#patent">Published U.S. patent application</a></article>
+<article id="software"><h3><a href="portfolio.html">Software &amp; projects <span aria-hidden="true">→</span></a></h3>
+<p>I’ve built research software in PyTorch, including a framework for knowledge distillation and a GPU implementation of Gaussian mixture estimation. I’ve also built interactive charts and maps in React and worked on a mobile health app in React Native.</p>
+</article>
+</div></section>
+<section id="publications" class="row"><h2>Publications</h2><div><article><p class="meta">Journal article · 2025</p><h3><a href="research.html#paper">ModReduce: A Multi-Knowledge Distillation Framework</a></h3></article>
+<article><p class="meta">Published patent application · 2026</p><h3><a href="research.html#patent">Configuring a Wireless Network Using Synthetic Wireless Traffic Data</a></h3></article></div></section>
+<section id="education" class="row"><h2>Education</h2><div><article><h3>Concordia University</h3><p class="meta">Montréal · 2024–2027 (expected)</p>
+<p>MASc in Electrical and Computer Engineering, in progress. GPA 4.23/4.30. Recipient of the CAE Scholarship in Engineering Excellence and a Concordia Merit Scholarship.</p></article>
+<article><h3>The American University in Cairo</h3><p class="meta">Cairo · 2017–2022</p><p>BSc in Computer Engineering, minor in Mathematics, <em>magna cum laude</em>. GPA 3.71/4.00. Al Ghurair STEM Scholar with full tuition and mandatory university fees covered. Dean’s List for four years.</p></article></div></section>
+<section id="news" class="row"><h2>News</h2><div><ul class="news-list">
                 <li>
                     <span class="news-date">Aug 2026</span>
-                    <span>Started as a Research Intern (MITACS) at Ericsson, working in LLM-based customer-support automation.</span>
+                    <span>Started a Mitacs research internship at Ericsson in Montréal.</span>
                 </li>
                 <li>
-                    <span class="news-date">Jul 2025</span>
-                    <span>Awarded the CAE Scholarship in Engineering Excellence at Concordia University.</span>
+                    <span class="news-date">Jun 2026</span>
+                    <span>U.S. patent application US20260181405A1 published for synthetic wireless traffic data generation.</span>
                 </li>
+                
                 <li>
-                    <span class="news-date">Jan 2025</span>
-                    <span>Paper accepted: <em>ModReduce: A Multi-Knowledge Distillation Framework</em> published in IJCDS.</span>
+                    <span class="news-date">2025</span>
+                    <span><em>ModReduce: A Multi-Knowledge Distillation Framework</em> was published in IJCDS.</span>
                 </li>
                 <li>
                     <span class="news-date">Sep 2024</span>
@@ -318,47 +62,9 @@
                     <span class="news-date">2024</span>
                     <span>U.S. patent application filed for synthetic wireless traffic data generation (Dell Technologies).</span>
                 </li>
-            </ul>
-        </section>
+            </ul></div></section>
 
-        <!-- Publications -->
-        <section>
-            <h2>Publications &amp; Patents</h2>
-
-            <div class="pub-item">
-                <div class="pub-title">ModReduce: A Multi-Knowledge Distillation Framework</div>
-                <div class="pub-authors">Y. Abbas, A. Badawy, M. Mahfouz, S. Hussein, S. Ayman, H. Eraqi, C. Salama</div>
-                <div class="pub-venue">International Journal of Computing and Digital Systems (IJCDS), 18(1), 1–9, 2025</div>
-                <div class="pub-links">
-                    <a href="https://doi.org/10.12785/ijcds/1571065777" target="_blank">Paper</a>
-                    <a href="https://doi.org/10.12785/ijcds/1571065777" target="_blank">DOI</a>
-                </div>
-            </div>
-
-            <div class="pub-item">
-                <div class="pub-title">Configuring a Wireless Network Using Synthetic Wireless Traffic Data <span class="pub-badge badge-patent">Patent Pending</span></div>
-                <div class="pub-authors">Y. Abbas et al. (Dell Technologies)</div>
-                <div class="pub-venue">U.S. Patent Application, File No. DELLP1401US, filed 2024</div>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section>
-            <h2>Education</h2>
-            <p>
-                <strong>MASc, Electrical &amp; Computer Engineering</strong> — Concordia University, Montréal (2024–2026)<br>
-                <span style="color: var(--muted); font-size: 0.93rem;">GPA: 4.23/4.30 · Thesis: LLM-Based Fairness Co-Auditing for Machine Learning Systems</span>
-            </p>
-            <p>
-                <strong>BSc, Computer Engineering, Minor in Mathematics</strong> — American University in Cairo (2017–2022)<br>
-                <span style="color: var(--muted); font-size: 0.93rem;">GPA: 3.71/4.0 · Al Ghurair STEM Scholar (full-ride, 5% acceptance rate) · Dean's List (4 years)</span>
-            </p>
-        </section>
-
-        <footer>
-            &copy; 2026 Yahya Abbas · Last updated August 2026
-        </footer>
-
-    </div>
+</main>
+<footer><span>© 2026 Yahya Abbas</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
