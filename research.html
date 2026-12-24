@@ -20,21 +20,27 @@
 <div class="lead">
 <p class="kicker">Yahya Abbas · Concordia University</p>
 <h1>Research &amp; publications</h1>
-<p class="intro">I study how neural networks learn and how we can evaluate what they’ve learned. My current work focuses on the reliability of large language models in responsible AI applications.</p>
+<p class="intro">I’m interested in how training objectives, optimization and architecture shape what neural networks learn, how efficiently they learn it and how they use that knowledge on unfamiliar problems.</p>
 <div class="contacts"><a href="#publications">Publications</a><a href="#research">Selected projects</a><a href="portfolio.html">Portfolio →</a></div>
 </div>
+<section class="row" id="questions"><h2>Research questions</h2><div>
+<article><h3>What makes a recommendation useful?</h3>
+<p>In my master’s research at Concordia, I study language models as assistants for evaluating AI systems. A recommendation can agree with common practice and still overlook the particular harm a practitioner is worried about. That distinction shapes how I design experiments and interpret their results.</p></article>
+<article><h3>Which measurement would change a decision?</h3>
+<p>My work on wireless traffic at Dell made me curious about how models could guide data collection. Two plausible traffic maps can agree at every location we measured. An additional measurement that helps estimate total demand might tell us little about which neighborhood will see a surge. I’d like to study how a model could choose what to measure based on the question it needs to answer, particularly in scientific research.</p></article>
+</div></section>
 <section id="publications" class="row"><h2>Publications</h2><div><article id="paper"><p class="meta">Journal article · 2025</p>
 <h3>ModReduce: A Multi-Knowledge Distillation Framework</h3>
 <p><strong>Y. Abbas</strong>, A. Badawy, M. Mahfouz, S. Hussein, S. Ayman, H. M. Eraqi and C. Salama</p>
 <p><em>International Journal of Computing and Digital Systems</em>, 18(1), 2025.</p>
-<div class="contacts"><a href="https://doi.org/10.12785/ijcds/1571065777">Article DOI ↗</a><a href="https://fount.aucegypt.edu/faculty_journal_articles/6398/">AUC research record ↗</a></div></article>
+<div class="contacts"><a href="https://doi.org/10.12785/ijcds/1571065777">Article DOI ↗</a><a href="https://github.com/Yahya-Abbas/ModReduce">Code on GitHub ↗</a><a href="https://fount.aucegypt.edu/faculty_journal_articles/6398/">AUC research record ↗</a></div></article>
 <article id="patent"><p class="meta">Published U.S. patent application · 25 June 2026</p>
 <h3>Configuring a Wireless Network Using Synthetic Wireless Traffic Data</h3>
 <p>J. Mitra and <strong>Y. S. Abbas</strong> · Dell Products LP</p>
 <a href="https://patents.google.com/patent/US20260181405A1/en">US20260181405A1 ↗</a></article></div></section>
 <section id="research" class="row"><h2>Selected projects</h2><div><article><h3>ModReduce</h3><p class="meta">Undergraduate thesis · The American University in Cairo</p>
 <p>How much can a smaller network learn from a larger one? In ModReduce, three student networks learn different things from the same teacher. One learns from its predictions, another from intermediate features and the third from relationships between examples. They share what they learn during training. At inference time, only one student is needed.</p>
-<p>I coordinated the team, helped implement the PyTorch framework and led the paper’s submission and revision as first author.</p></article>
+<p>I proposed the approach, coordinated our team, co-developed the PyTorch framework and led submission and revision as first author. Across 15 model pairs on CIFAR-100, students averaged 34% of their teachers’ size and retained about 98% of their accuracy.</p></article>
 <article><h3>Clustering-based prototypical networks</h3><p class="meta">Graduate team project · Concordia University</p>
 <p>We explored K-means and Gaussian mixture models to construct multiple class prototypes for few-shot image classification. I implemented GPU-based Gaussian mixture estimation in PyTorch. Multiple prototypes helped on histology images, but we saw no meaningful improvement on miniImageNet.</p></article>
 <article><h3>Post-training and generative modeling</h3><p class="meta">Representation Learning coursework · Université de Montréal</p>
